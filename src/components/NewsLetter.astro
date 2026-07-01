@@ -1,0 +1,85 @@
+---
+import background from "../assets/images/backgrounds/Fondo_NewsLetter2.webp";
+import "../styles/global.css";
+import "../components/styles/newsLetter.css";
+---
+
+<div
+  class="principalDiv"
+  style={`background-image: url(${background.src});`}
+>
+  <div id="mlb2-37346798" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-37346798">
+    <div class="ml-form-align-center">
+      <div class="ml-form-embedWrapper embedForm">
+        <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+          <div class="ml-form-embedContent">
+            <h4>¡NO TE PIERDAS NADA!</h4>
+            <p>Apúntate al Newsletter para enterarte de las novedades de <strong>PELIDEMIEDO</strong></p>
+          </div>
+
+          <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2124629/forms/179785083213842086/subscribe" data-code="" method="post" target="_blank">
+            <div class="ml-form-formContent">
+              <div class="ml-form-fieldRow ml-last-item">
+                <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                  <input aria-label="email" aria-required="true" type="email" class="form-control" name="fields[email]" placeholder="Email" autocomplete="email" />
+                </div>
+              </div>
+            </div>
+
+            <div class="ml-form-checkboxRow ml-validate-required">
+              <label class="checkbox">
+                <input type="checkbox" />
+                <div class="label-description">
+                  <p>Acepto recibir mensajes y noticias.</p>
+                </div>
+              </label>
+            </div>
+
+            <input type="hidden" name="ml-submit" value="1" />
+            <div class="ml-form-embedSubmit">
+              <button type="submit" class="primary">¡SUSCRÍBETE!</button>
+              <button disabled="disabled" style="display: none;" type="button" class="loading">
+                <div class="ml-form-embedSubmitLoad"></div>
+                <span class="sr-only">Loading...</span>
+              </button>
+            </div>
+            <input type="hidden" name="anticsrf" value="true" />
+          </form>
+        </div>
+
+        <div class="ml-form-successBody row-success" style="display: none">
+          <div class="ml-form-successContent">
+            <h4>¡Gracias!</h4>
+            <p>Revisa tu correo electrónico para confirmar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupNewsletter() {
+    if (!document.getElementById("mlb2-37346798")) return;
+
+    (window as any).ml_webform_success_37346798 = function () {
+      const root = document.querySelector(".ml-subscribe-form-37346798");
+      const success = root?.querySelector<HTMLElement>(".row-success");
+      const form = root?.querySelector<HTMLElement>(".row-form");
+      if (success) success.style.display = "block";
+      if (form) form.style.display = "none";
+    };
+
+    if (!document.getElementById("ml-webforms")) {
+      const s = document.createElement("script");
+      s.id = "ml-webforms";
+      s.async = true;
+      s.src = "https://groot.mailerlite.com/js/w/webforms.min.js?v95037e5bac78f29ed026832ca21a7c7b";
+      document.body.appendChild(s);
+    }
+
+    fetch("https://assets.mailerlite.com/jsonp/2124629/forms/179785083213842086/takel").catch(() => {});
+  }
+
+  document.addEventListener("astro:page-load", setupNewsletter);
+</script>

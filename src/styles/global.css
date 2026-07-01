@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+html {
+  cursor: url('/cursors/default_arrow.cur'), auto;
+}
+
+a,
+button,
+[role="button"],
+[type="submit"],
+[type="button"],
+input[type="submit"],
+.cursor-pointer,
+li,
+[onclick] {
+  cursor: url('/cursors/default_link.cur'), pointer !important;
+}
+
+input,
+textarea,
+[contenteditable] {
+  cursor: url('/cursors/default_beam.cur'), text !important;
+}

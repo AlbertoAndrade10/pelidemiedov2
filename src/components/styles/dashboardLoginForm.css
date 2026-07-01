@@ -1,0 +1,33 @@
+@reference "tailwindcss";
+
+.login-card {
+  @apply w-full max-w-md bg-[#1a1a2e] rounded-2xl shadow-2xl border border-[#f077be]/20 p-8;
+}
+
+.login-header {
+  @apply text-center mb-8;
+}
+
+.login-title {
+  @apply text-3xl font-bold text-[#f077be] tracking-widest;
+}
+
+.login-subtitle {
+  @apply text-gray-500 text-sm mt-2;
+}
+
+.login-form {
+  @apply flex flex-col gap-5;
+}
+
+.login-field {
+  @apply flex flex-col gap-1;
+}
+
+.login-error {
+  @apply hidden text-red-400 text-sm text-center bg-red-600/10 border border-red-600/20 rounded-lg px-4 py-2;
+}
+
+.login-btn {
+  @apply mt-2;
+}

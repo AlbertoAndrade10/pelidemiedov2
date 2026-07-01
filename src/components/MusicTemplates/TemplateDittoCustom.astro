@@ -1,0 +1,54 @@
+---
+import "./styles/templateDittoCustom.css";
+import logo from "../../assets/images/logos/Logo_pelidemiedo.png";
+import spotifyIcon from "../../assets/images/musiccontent/RRSS-ICONS/spotify.svg";
+import appleMusicIcon from "../../assets/images/musiccontent/RRSS-ICONS/apple-music.svg";
+import youtubeIcon from "../../assets/images/musiccontent/RRSS-ICONS/youtube.svg";
+import iTunesIcon from "../../assets/images/musiccontent/RRSS-ICONS/itunes.svg";
+import deezerIcon from "../../assets/images/musiccontent/RRSS-ICONS/deezer.svg";
+import tidalIcon from "../../assets/images/musiccontent/RRSS-ICONS/tidal.svg";
+import amazonMusicIcon from "../../assets/images/musiccontent/RRSS-ICONS/amazon-music.svg";
+import youtubeMusicIcon from "../../assets/images/musiccontent/RRSS-ICONS/youtube-music.svg";
+import bandcampIcon from "../../assets/images/musiccontent/RRSS-ICONS/bandcamp.svg";
+
+const { urlImg, title, links, logoImg } = Astro.props;
+
+const platforms = [
+    { icon: bandcampIcon.src, url: links.bandcamp },
+    { icon: spotifyIcon.src, url: links.spotify },
+    { icon: youtubeIcon.src, url: links.youtube },
+    { icon: youtubeMusicIcon.src, url: links.youtubeMusic },
+    { icon: deezerIcon.src, url: links.deezer },
+    { icon: appleMusicIcon.src, url: links.appleMusic },
+    { icon: tidalIcon.src, url: links.tidal },
+    { icon: iTunesIcon.src, url: links.itunes },
+    { icon: amazonMusicIcon.src, url: links.amazonMusic },
+];
+---
+
+<div class="principalDiv">
+    <div class="card">
+        <img src={urlImg} alt={title} class="cover-img" />
+
+        <div class="divLogoTitle">
+            <img src={logo.src} alt="logo" class="w-16 h-auto block" />
+            <h1 class="title">{title}</h1>
+        </div>
+
+        <div class="platforms">
+            {
+                platforms.map(({ icon, url }) => (
+                    <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="platform"
+                    >
+                        <div class="platform-img"><img src={icon} alt="" /></div>
+                        <span class="platform-btn">Escuchar</span>
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</div>

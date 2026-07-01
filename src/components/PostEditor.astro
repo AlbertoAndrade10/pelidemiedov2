@@ -1,0 +1,164 @@
+---
+import './styles/postEditor.css';
+import type { Post } from '../modules/posts';
+
+export interface Props {
+  post?: Post | null;
+}
+
+const { post } = Astro.props;
+const postJson = post ? JSON.stringify(post) : '';
+---
+
+<div class="editor-page" id="editorPage">
+  <div class="editor-header">
+    <h2 class="editor-title">{post ? 'Editar Post' : 'Crear Nuevo Post'}</h2>
+    <button class="dashboard-btn-secondary" id="editorCancel">Cancelar</button>
+  </div>
+
+  <form class="editor-form" id="editorForm">
+    <div class="editor-field">
+      <label for="editorTitle" class="dashboard-label">Título</label>
+      <input
+        type="text"
+        id="editorTitle"
+        class="dashboard-input"
+        placeholder="Título del post"
+        value={post?.title ?? ''}
+        required
+      />
+    </div>
+
+    <div class="editor-field">
+      <label for="editorSlug" class="dashboard-label">Slug</label>
+      <input
+        type="text"
+        id="editorSlug"
+        class="dashboard-input"
+        placeholder="mi-slug-personalizado"
+        value={post?.slug ?? ''}
+        required
+      />
+    </div>
+
+    <div class="editor-field">
+      <label class="dashboard-label">Contenido (Markdown)</label>
+      <div id="editorContainer"></div>
+    </div>
+
+    <div class="editor-field editor-inline">
+      <label class="dashboard-label" for="editorPublished">Publicado</label>
+      <input type="checkbox" id="editorPublished" checked={post?.published ?? false} />
+    </div>
+
+    <div class="editor-actions">
+      <button type="submit" class="dashboard-btn-primary editor-save-btn" id="editorSave">
+        {post ? 'Actualizar' : 'Publicar'}
+      </button>
+    </div>
+
+    <div class="editor-error" id="editorError"></div>
+  </form>
+</div>
+
+<div id="postData" data-post={postJson}></div>
+
+<script>
+  import Editor from '@toast-ui/editor';
+  import '@toast-ui/editor/dist/toastui-editor.css';
+
+  const postDataEl = document.getElementById('postData');
+  const post = postDataEl.dataset.post ? JSON.parse(postDataEl.dataset.post) : null;
+
+  const editor = new Editor({
+    el: document.querySelector('#editorContainer'),
+    height: '500px',
+    initialEditType: 'markdown',
+    previewStyle: 'vertical',
+    initialValue: post?.content || '',
+    hooks: {
+      addImageBlobHook: async (blob, callback) => {
+        const formData = new FormData();
+        formData.append('file', blob, blob.name || 'image.png');
+
+        try {
+          const res = await fetch('/api/upload', { method: 'POST', body: formData });
+          if (!res.ok) {
+            const err = await res.json();
+            alert('Error al subir imagen: ' + (err.error || 'desconocido'));
+            return;
+          }
+          const data = await res.json();
+          callback(data.url, blob.name || 'image');
+        } catch {
+          alert('Error de red al subir la imagen');
+        }
+      },
+    },
+  });
+
+  const form = document.getElementById('editorForm');
+  const titleInput = document.getElementById('editorTitle');
+  const slugInput = document.getElementById('editorSlug');
+  const publishedCheck = document.getElementById('editorPublished');
+  const errorEl = document.getElementById('editorError');
+
+  function slugify(text) {
+    return text
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .trim();
+  }
+
+  titleInput.addEventListener('input', () => {
+    if (!post) {
+      slugInput.value = slugify(titleInput.value);
+    }
+  });
+
+  document.getElementById('editorCancel').addEventListener('click', () => {
+    window.location.href = '/admin-dash';
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.style.display = 'none';
+
+    const body = {
+      title: titleInput.value.trim(),
+      slug: slugInput.value.trim(),
+      content: editor.getMarkdown(),
+      published: publishedCheck.checked,
+    };
+
+    if (!body.title || !body.slug || !body.content) {
+      errorEl.textContent = 'Todos los campos son obligatorios';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    try {
+      const url = post ? `/api/posts/${post.id}` : '/api/posts';
+      const method = post ? 'PUT' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        errorEl.textContent = err.error || 'Error al guardar';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      window.location.href = '/admin-dash';
+    } catch {
+      errorEl.textContent = 'Error de red al guardar';
+      errorEl.style.display = 'block';
+    }
+  });
+</script>

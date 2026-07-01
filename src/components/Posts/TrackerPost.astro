@@ -1,0 +1,135 @@
+---
+import type { Post as PostType } from "../../modules/posts/types";
+import "./styles/trackerPost.css";
+
+interface Props {
+  posts: PostType[];
+}
+
+const { posts } = Astro.props;
+---
+
+<div class="tracker-container">
+  <button
+    class="tracker-toggle tracker-toggle-trigger"
+    id="tracker-toggle-internal"
+    aria-label="Toggle post list"
+  >
+    <span class="tracker-label-desktop">2026</span>
+    <span class="tracker-label-mobile">posts</span>
+    <span class="tracker-arrow">▼</span>
+  </button>
+  <div class="tracker-dropdown" id="tracker-dropdown">
+    <!-- Mobile year toggle header -->
+    <div class="tracker-year-header">
+      <button class="tracker-year-btn" id="tracker-year-btn">
+        <span>2026</span>
+        <span class="tracker-arrow">▼</span>
+      </button>
+    </div>
+
+    <!-- Year content (collapsible on mobile) -->
+    <div class="tracker-year-content open" id="tracker-year-content">
+      <ul class="tracker-list" id="tracker-list">
+        {
+          posts.length > 0 ? (
+            posts.map((post) => (
+              <li data-target={`post-${post.slug}`}>{post.title}</li>
+            ))
+          ) : (
+            <li class="tracker-empty">Sin noticias</li>
+          )
+        }
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function initTracker() {
+    const dropdown = document.getElementById("tracker-dropdown");
+    const yearBtn = document.getElementById("tracker-year-btn");
+    const yearContent = document.getElementById("tracker-year-content");
+    if (!dropdown) return;
+
+    const backdrop = document.querySelector(".principalDiv-inner");
+
+    document.querySelectorAll(".tracker-toggle-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const isOpen = dropdown.classList.toggle("open");
+        if (backdrop) backdrop.classList.toggle("tracker-backdrop", isOpen);
+        document
+          .querySelectorAll(".tracker-toggle-trigger .tracker-arrow")
+          .forEach((el) => {
+            el.classList.toggle("open", isOpen);
+          });
+      });
+    });
+
+    if (backdrop) {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          dropdown.classList.remove("open");
+          backdrop.classList.remove("tracker-backdrop");
+          document.querySelectorAll(".tracker-toggle-trigger .tracker-arrow").forEach((el) => {
+            el.classList.remove("open");
+          });
+        }
+      });
+    }
+
+    if (yearBtn && yearContent) {
+      yearBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = yearContent.classList.toggle("open");
+        yearBtn
+          .querySelector(".tracker-arrow")
+          ?.classList.toggle("open", isOpen);
+      });
+    }
+
+    dropdown.addEventListener("click", (e) => {
+      const item = e.target.closest("li[data-target]");
+      if (!item) return;
+      const targetId = item.dataset.target;
+      const target = document.getElementById(targetId);
+      dropdown.classList.remove("open");
+      if (backdrop) backdrop.classList.remove("tracker-backdrop");
+      document
+        .querySelectorAll(".tracker-toggle-trigger .tracker-arrow")
+        .forEach((el) => {
+          el.classList.remove("open");
+        });
+
+      if (target) {
+        const parent = (() => {
+          let node = target.parentElement;
+          while (node) {
+            const style = getComputedStyle(node);
+            if (
+              style.overflowY === "auto" ||
+              style.overflowY === "scroll" ||
+              style.overflow === "auto" ||
+              style.overflow === "scroll"
+            ) {
+              return node;
+            }
+            if (node === document.body || node === document.documentElement)
+              return null;
+            node = node.parentElement;
+          }
+          return null;
+        })();
+        if (parent) {
+          const targetRect = target.getBoundingClientRect();
+          const parentRect = parent.getBoundingClientRect();
+          const offset = targetRect.top - parentRect.top + parent.scrollTop;
+          parent.scrollTo({ top: offset - 5, behavior: "smooth" });
+        }
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initTracker);
+</script>

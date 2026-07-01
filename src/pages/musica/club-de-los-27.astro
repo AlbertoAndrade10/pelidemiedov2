@@ -1,0 +1,27 @@
+---
+import MusicContentLayout from "../../layouts/MusicContentLayout.astro";
+import TemplateDittoCustom from "../../components/MusicTemplates/TemplateDittoCustom.astro";
+import cover from "../../assets/images/musiccontent/club27/Single27.webp";
+---
+
+<MusicContentLayout title="Club de los 27">
+  <TemplateDittoCustom
+    title="Club de los 27"
+    urlImg={cover.src}
+    logoImg="/ditto-logo.svg"
+    links={{
+      bandcamp: "https://pelidemiedo.bandcamp.com/track/club-de-los-27",
+      spotify:
+        "https://open.spotify.com/intl-es/track/3IUmXRRTMujF8Ckj1oT06X?nd=1&dlsi=c4cd07a1fb9645e5",
+      youtube: "https://youtube.com/watch?v=cxkHspKDOBM",
+      youtubeMusic: "https://music.youtube.com/watch?v=O8IzWjOohOI",
+      deezer: "https://www.deezer.com/es/track/3907050151",
+      appleMusic:
+        "https://music.apple.com/us/album/club-de-los-27/1885963159?i=1885963170",
+      tidal: "https://tidal.com/album/507935304/track/507935307",
+      itunes:
+        "https://music.apple.com/us/album/club-de-los-27/1885963159?i=1885963170",
+      amazonMusic: "https://music.amazon.com/tracks/B0GSXKCW24/",
+    }}
+  />
+</MusicContentLayout>

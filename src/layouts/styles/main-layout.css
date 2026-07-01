@@ -1,0 +1,61 @@
+@reference "tailwindcss";
+
+html {
+  @apply m-0 p-0 h-full;
+}
+
+body {
+  @apply m-0 p-0 h-full bg-cover bg-center bg-no-repeat bg-fixed flex justify-center;
+  background-image: url('../../assets/images/backgrounds/WebBackground.webp');
+}
+
+* {
+  @apply m-0 p-0 box-border;
+}
+
+/*---------------------------------------------------------------*/
+.mainContainer {
+  @apply h-screen w-full lg:w-[90%] bg-black/50;
+  @apply rounded-xl shadow-md border-2;
+  @apply flex flex-col;
+  @apply gap-2 sm:gap-2 md:gap-2 lg:gap-4;
+  @apply p-1 sm:p-1 md:p-1 lg:p-3;
+  overflow: hidden;
+}
+
+
+.marcoMainContent {
+  @apply w-full h-full bg-white p-1;
+  @apply rounded-xl shadow-md border-2;
+  @apply flex flex-col gap-2 ml-0 lg:ml-1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.marcoInternoMainContent {
+  @apply flex flex-row items-center justify-end gap-2;
+  @apply w-full p-2;
+  background: linear-gradient(180deg, #f077be 0%, #e551a9 100%);
+  @apply rounded-t-xl border-b-3;
+}
+
+.marcoInternoMainContent-start {
+  @apply flex items-center gap-2;
+  margin-right: auto;
+}
+
+.imgButton {
+  @apply w-8 h-8;
+}
+
+.navMain {
+  @apply grid grid-cols-1 lg:grid-cols-[auto_1fr] flex-1 rounded-2xl;
+  /* background: linear-gradient(180deg, #f077be 0%, #e551a9 100%); */
+  background: #8a0e56;
+  @apply p-2;
+  border: 3px solid #f9a8d4;
+  outline: 3px solid #ec4899;
+  outline-offset: -2px;
+  min-height: 0;
+  overflow: hidden;
+}

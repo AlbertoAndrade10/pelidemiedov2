@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+import './styles/dashboard-layout.css';
+import '../styles/dashboard.css';
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title ?? 'Pelidemiedo'}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

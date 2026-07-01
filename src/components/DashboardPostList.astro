@@ -1,0 +1,81 @@
+---
+import './styles/dashboardPostList.css';
+import type { Post } from '../modules/posts';
+
+export interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<div class="post-list-container">
+  <div class="post-list-header">
+    <h2 class="post-list-title">Todos los Posts</h2>
+    <button class="post-list-create-btn" id="createPostBtn">
+      + Crear Nuevo Post
+    </button>
+  </div>
+
+  <div class="post-list-table-wrapper">
+    <table class="post-list-table">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Slug</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {posts.length === 0 && (
+          <tr class="post-row post-row-empty">
+            <td colspan="5" class="post-empty-cell">No hay posts todavía. Crea el primero.</td>
+          </tr>
+        )}
+        {posts.map((p) => (
+          <tr class="post-row" data-id={p.id}>
+            <td class="post-title-cell">{p.title}</td>
+            <td class="post-slug-cell">{p.slug}</td>
+            <td class="post-status-cell" data-published={p.published}>{p.published ? 'Publicado' : 'Borrador'}</td>
+            <td class="post-date-cell">{new Date(p.created_at).toLocaleDateString('es-ES')}</td>
+            <td>
+              <div class="post-actions">
+                <button class="dashboard-btn-secondary dashboard-btn-sm post-edit-btn">Editar</button>
+                <button class="dashboard-btn-danger dashboard-btn-sm post-delete-btn">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  document.getElementById('createPostBtn').addEventListener('click', () => {
+    window.location.href = '/admin-dash?new';
+  });
+
+  document.querySelectorAll('.post-edit-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.closest('tr').dataset.id;
+      window.location.href = `/admin-dash?edit=${id}`;
+    });
+  });
+
+  document.querySelectorAll('.post-delete-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('¿Eliminar este post? No se puede deshacer.')) return;
+      const id = btn.closest('tr').dataset.id;
+      try {
+        const res = await fetch(`/api/posts/${id}`, { method: 'DELETE' });
+        if (res.ok) window.location.reload();
+        else alert('Error al eliminar');
+      } catch {
+        alert('Error de red');
+      }
+    });
+  });
+</script>

@@ -1,0 +1,196 @@
+---
+import "./styles/plantillaMusic.css";
+type SizeValue = number | "hidden";
+
+interface ResponsiveSize {
+  base: SizeValue;
+  sm?: SizeValue;
+  md?: SizeValue;
+  lg?: SizeValue;
+  xl?: SizeValue;
+  "2xl"?: SizeValue;
+}
+
+interface GifConfig {
+  src: ImageMetadata;
+  position: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+  size?: ResponsiveSize | number;
+  rotate?: number;
+  offset?: ResponsiveSize | number;
+}
+
+interface Props {
+  backgroundImage: ImageMetadata;
+  centerImage: ImageMetadata;
+  topText: string;
+  bottomText: string;
+  waveText?: string;
+  urlSingle?: string;
+  gifs?: GifConfig[];
+  mainRotate?: number;
+  centerImageSize?: ResponsiveSize | number;
+  waveTextSize?: ResponsiveSize | number;
+  bottomTextSize?: ResponsiveSize | number;
+}
+
+const {
+  backgroundImage,
+  centerImage,
+  topText,
+  bottomText,
+  waveText = "",
+  urlSingle,
+  gifs = [],
+  mainRotate,
+  centerImageSize,
+  waveTextSize,
+  bottomTextSize,
+} = Astro.props;
+
+const uid = Math.random().toString(36).slice(2, 8);
+
+const waveChars = waveText.split("").map((ch) => (ch === " " ? "\u00a0" : ch));
+
+const rotateStyle =
+  mainRotate !== undefined ? `transform: rotate(${mainRotate}deg)` : "";
+
+const positionClasses: Record<string, string> = {
+  "top-left": "top-0 left-0",
+  "top-right": "top-0 right-0",
+  "bottom-left": "bottom-0 left-0",
+  "bottom-right": "bottom-0 right-0",
+};
+
+const bp = { sm: 640, md: 768, lg: 1024, xl: 1280, "2xl": 1536 } as const;
+
+function resolveSize(
+  raw: ResponsiveSize | number | undefined | null,
+  fallback: number,
+): ResponsiveSize {
+  if (raw == null) return { base: fallback };
+  return typeof raw === "number" ? { base: raw } : raw;
+}
+
+function genCSS(
+  sel: string,
+  s: ResponsiveSize,
+  prop: string = "width",
+): string {
+  const rules: string[] = [];
+  let prevHidden = false;
+
+  const breakpoints: [keyof ResponsiveSize, number | null][] = [
+    ["base", null],
+    ["sm", bp.sm],
+    ["md", bp.md],
+    ["lg", bp.lg],
+    ["xl", bp.xl],
+    ["2xl", bp["2xl"]],
+  ];
+
+  for (const [key, minWidth] of breakpoints) {
+    const value = s[key];
+    if (value === undefined) continue;
+
+    const mq = minWidth !== null ? `@media (min-width: ${minWidth}px) { ` : "";
+    const close = minWidth !== null ? ` }` : "";
+
+    if (value === "hidden") {
+      rules.push(`${mq}${sel} { opacity: 0; }${close}`);
+      prevHidden = true;
+    } else {
+      const reset = prevHidden ? `opacity: 1; ` : "";
+      rules.push(`${mq}${sel} { ${reset}${prop}: ${value}px; }${close}`);
+      prevHidden = false;
+    }
+  }
+
+  return rules.join("\n");
+}
+
+const resolvedSizes = gifs.map((g) => resolveSize(g.size, 150));
+const resolvedOffsets = gifs.map((g) => resolveSize(g.offset, 32));
+
+const gifStyles = gifs
+  .map((gif, i) => {
+    const s = resolvedSizes[i];
+    return genCSS(`.gif-${uid}-${i}`, s, "width");
+  })
+  .join("\n");
+
+const gifOffsetStyles = gifs
+  .map((gif, i) => {
+    const o = resolvedOffsets[i];
+    return genCSS(`.gif-container-${uid}-${i}`, o, "padding");
+  })
+  .join("\n");
+
+const centerImgSize = resolveSize(centerImageSize, 240);
+const centerImgCSS = genCSS(`.center-img-${uid}`, centerImgSize, "max-height");
+
+const waveTxtSize = resolveSize(waveTextSize, 36);
+const waveTxtCSS = genCSS(`span.wave-char-${uid}`, waveTxtSize, "font-size");
+
+const bottomTxtSize = resolveSize(bottomTextSize, 36);
+const bottomTxtCSS = genCSS(`.bottom-text-${uid}`, bottomTxtSize, "font-size");
+
+const allStyles = [gifStyles, gifOffsetStyles, centerImgCSS, waveTxtCSS, bottomTxtCSS].join(
+  "\n",
+);
+---
+
+<style is:inline set:html={allStyles}></style>
+
+<div class="w-full h-full relative">
+  <div
+    class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+    style={{ backgroundImage: `url(${backgroundImage.src})` }}
+  >
+  </div>
+
+  {
+    gifs.map((gif, i) => {
+      const gifRotateStyle = gif.rotate ? `transform: rotate(${gif.rotate}deg)` : "";
+      return (
+        <div
+          class={`gif-container-${uid}-${i} absolute pointer-events-none flex items-center justify-center ${positionClasses[gif.position]}`}
+        >
+          <img
+            src={gif.src.src}
+            alt=""
+            class={`gif-${uid}-${i}`}
+            style={gifRotateStyle}
+          />
+        </div>
+      );
+    })
+  }
+
+  <div
+    class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4"
+  >
+    <h1 class="waveText">
+      {waveChars.map((ch) => <span class={`wave-char-${uid}`} set:html={ch} />)}
+    </h1>
+    {
+      urlSingle ? (
+        <a href={urlSingle} target="_blank" rel="noopener noreferrer">
+          <img
+            src={centerImage.src}
+            alt=""
+            class={`plantilla-center-image center-img-${uid} w-auto object-contain`}
+            style={rotateStyle}
+          />
+        </a>
+      ) : (
+        <img
+          src={centerImage.src}
+          alt=""
+          class={`plantilla-center-image center-img-${uid} w-auto object-contain`}
+          style={rotateStyle}
+        />
+      )
+    }
+    <p class={`neonText bottom-text-${uid}`}>{bottomText}</p>
+  </div>
+</div>

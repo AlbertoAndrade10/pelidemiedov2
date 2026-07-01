@@ -1,0 +1,34 @@
+---
+import bannerBg from "../assets/images/banner/Fondobanner.webp";
+import bannerGif from "../assets/images/banner/BannerV1.gif";
+import "../styles/global.css";
+
+interface Props {
+    href: string;
+}
+
+const { href } = Astro.props as Props;
+---
+
+<div
+    class="h-full bg-cover bg-center bg-no-repeat flex items-center justify-center rounded-2xl cursor-pointer"
+    style={{
+        backgroundImage: `url(${bannerBg.src})`,
+        border: "3px solid #f9a8d4",
+        outline: "3px solid #ec4899",
+        outlineOffset: "-2px",
+    }}
+>
+    <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="h-full flex"
+    >
+        <img
+            src={bannerGif.src}
+            alt="banner-gif"
+            class="h-full w-auto object-contain cursor-pointer"
+        />
+    </a>
+</div>

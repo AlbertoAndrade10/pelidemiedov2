@@ -1,0 +1,27 @@
+---
+import './styles/dashboardHeader.css';
+---
+
+<header class="dashboard-header">
+  <div class="dashboard-header-inner">
+    <div class="dashboard-header-left">
+      <span class="dashboard-header-logo">PELIDEMIEDO</span>
+      <span class="dashboard-header-separator">|</span>
+      <span class="dashboard-header-title">Panel de Administración</span>
+    </div>
+    <button class="dashboard-header-logout" id="logoutBtn">Cerrar Sesión</button>
+  </div>
+</header>
+
+<script>
+  import { signOut } from '../modules/auth';
+  import { LOGIN_ROUTE, AUTH_COOKIE_NAME } from '../modules/auth/constants';
+
+  const logoutBtn = document.getElementById('logoutBtn') as HTMLButtonElement;
+
+  logoutBtn.addEventListener('click', async () => {
+    await signOut();
+    document.cookie = `${AUTH_COOKIE_NAME}=; path=/; max-age=0`;
+    window.location.href = LOGIN_ROUTE;
+  });
+</script>

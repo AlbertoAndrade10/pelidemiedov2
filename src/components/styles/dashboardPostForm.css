@@ -1,0 +1,61 @@
+@reference "tailwindcss";
+
+.modal-overlay {
+  @apply hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4;
+}
+
+.modal-content {
+  @apply w-full max-w-lg bg-[#1a1a2e] rounded-2xl shadow-2xl border border-[#f077be]/20 overflow-hidden;
+}
+
+.modal-header {
+  @apply flex items-center justify-between px-6 py-4 border-b border-[#f077be]/10;
+}
+
+.modal-title {
+  @apply text-lg font-semibold text-white;
+}
+
+.modal-close {
+  @apply text-gray-500 hover:text-white text-2xl leading-none transition-colors duration-200 cursor-pointer bg-transparent border-none;
+}
+
+.modal-form {
+  @apply flex flex-col gap-5 p-6;
+}
+
+.modal-field {
+  @apply flex flex-col gap-1;
+}
+
+.modal-textarea {
+  @apply resize-none min-h-[120px];
+}
+
+.modal-images {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.modal-image-upload {
+  @apply relative flex flex-col items-center justify-center gap-2 h-28 rounded-xl border-2 border-dashed border-[#f077be]/20 bg-[#0d0d1a] cursor-pointer hover:border-[#f077be]/50 transition-colors duration-200;
+}
+
+.modal-upload-icon {
+  @apply text-2xl text-[#f077be] font-bold;
+}
+
+.modal-upload-text {
+  @apply text-xs text-gray-500;
+}
+
+.modal-file-input {
+  @apply absolute inset-0 opacity-0 cursor-pointer;
+}
+
+.modal-actions {
+  @apply flex items-center justify-end gap-3 pt-2;
+}
+
+.modal-save-btn {
+  @apply w-auto;
+}

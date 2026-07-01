@@ -1,0 +1,59 @@
+---
+import './styles/dashboardPostForm.css';
+---
+
+<div class="modal-overlay" id="postModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">Crear Nuevo Post</h3>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+
+    <form class="modal-form" id="postForm">
+      <div class="modal-field">
+        <label for="postTitle" class="dashboard-label">Título</label>
+        <input
+          type="text"
+          id="postTitle"
+          name="title"
+          class="dashboard-input"
+          placeholder="Título del post"
+          required
+        />
+      </div>
+
+      <div class="modal-field">
+        <label for="postContent" class="dashboard-label">Contenido</label>
+        <textarea
+          id="postContent"
+          name="content"
+          class="dashboard-input modal-textarea"
+          placeholder="Escribe el contenido del post..."
+          rows="5"
+          required
+        ></textarea>
+      </div>
+
+      <div class="modal-field">
+        <label class="dashboard-label">Imágenes (máx. 2)</label>
+        <div class="modal-images">
+          <div class="modal-image-upload">
+            <span class="modal-upload-icon">+</span>
+            <span class="modal-upload-text">Imagen 1</span>
+            <input type="file" accept="image/*" class="modal-file-input" />
+          </div>
+          <div class="modal-image-upload">
+            <span class="modal-upload-icon">+</span>
+            <span class="modal-upload-text">Imagen 2</span>
+            <input type="file" accept="image/*" class="modal-file-input" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="dashboard-btn-secondary" id="modalCancel">Cancelar</button>
+        <button type="submit" class="dashboard-btn-primary modal-save-btn">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>

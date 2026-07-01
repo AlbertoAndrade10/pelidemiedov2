@@ -1,0 +1,144 @@
+@reference "tailwindcss";
+
+.principalDiv {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.bg-blur {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-blur img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(40px) brightness(0.3);
+  transform: scale(1.1);
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, #0a0a0a 100%);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.cover-img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  margin: 0 auto 1.5rem;
+  display: block;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.platform {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.platform:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.platform:active {
+  transform: translateY(0);
+}
+
+.platform img {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.platform-name {
+  flex: 1;
+  text-align: left;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.platform-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.platform:hover .platform-btn {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ditto-brand {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.ditto-brand:hover {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ditto-brand img {
+  height: 16px;
+  opacity: 0.4;
+}

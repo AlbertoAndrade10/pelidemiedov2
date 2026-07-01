@@ -1,0 +1,11 @@
+---
+import logo from '../assets/images/logos/Logo_Pelidemiedo_2.png';
+import BurgerMenu from './BurgerMenu.astro';
+import "../styles/global.css";
+import "./styles/header.css";
+---
+
+<header class="header relative">
+  <BurgerMenu />
+  <img src={logo.src} alt="logo" class="logoImg">
+</header>

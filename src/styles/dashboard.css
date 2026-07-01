@@ -1,0 +1,49 @@
+@reference "tailwindcss";
+
+.dashboard-container {
+  @apply min-h-screen w-full flex flex-col bg-[#0d0d1a];
+}
+
+.dashboard-center {
+  @apply flex items-center justify-center flex-1 p-4;
+}
+
+.dashboard-card {
+  @apply w-full max-w-md bg-[#1a1a2e] rounded-2xl shadow-2xl border border-[#f077be]/20 p-8;
+}
+
+.dashboard-input {
+  @apply w-full bg-[#0d0d1a] text-white border border-[#f077be]/30 rounded-lg px-4 py-3 text-sm outline-none transition-all duration-200;
+}
+
+.dashboard-input:focus {
+  @apply border-[#f077be] ring-1 ring-[#f077be]/50;
+}
+
+.dashboard-input::placeholder {
+  @apply text-gray-500;
+}
+
+.dashboard-label {
+  @apply block text-sm font-medium text-gray-300 mb-2;
+}
+
+.dashboard-btn-primary {
+  @apply w-full bg-gradient-to-r from-[#f077be] to-[#e551a9] text-white font-semibold rounded-lg px-6 py-3 transition-all duration-200 hover:brightness-110 hover:shadow-lg hover:shadow-[#f077be]/25 active:scale-[0.98] cursor-pointer;
+}
+
+.dashboard-btn-secondary {
+  @apply bg-[#2a2a3e] text-gray-300 font-medium rounded-lg px-4 py-2 text-sm transition-all duration-200 hover:bg-[#3a3a4e] cursor-pointer;
+}
+
+.dashboard-btn-danger {
+  @apply bg-red-600/20 text-red-400 font-medium rounded-lg px-4 py-2 text-sm transition-all duration-200 hover:bg-red-600/30 cursor-pointer;
+}
+
+.dashboard-main {
+  @apply flex-1 w-full max-w-6xl mx-auto p-6;
+}
+
+.dashboard-btn-sm {
+  @apply px-3 py-1.5 text-xs;
+}

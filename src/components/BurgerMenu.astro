@@ -1,0 +1,64 @@
+---
+import "./styles/burgerMenu.css";
+import SocialLinks from "./SocialLinks.astro";
+---
+
+<nav class="lg:hidden">
+  <button class="burger-btn fixed top-0 left-0 z-60" id="burgerBtn" aria-label="Abrir menú">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+
+  <div class="burger-overlay" id="burgerOverlay"></div>
+
+  <div class="burger-panel" id="burgerPanel">
+    <a class="burger-link" href="/">Inicio</a>
+    <a class="burger-link" href="/noticias">Noticias</a>
+    <a class="burger-link" href="/musica">Música</a>
+    <a class="burger-link" href="/shows">Shows</a>
+    <a class="burger-link" href="/tienda">Tienda</a>
+    <a class="burger-link" href="/newsletter">Newsletter</a>
+    <hr class="burger-separator">
+    <SocialLinks />
+  </div>
+</nav>
+
+<script is:inline>
+  function setupBurgerMenu() {
+    const btn = document.getElementById("burgerBtn");
+    const overlay = document.getElementById("burgerOverlay");
+    const panel = document.getElementById("burgerPanel");
+    if (!btn || !overlay || !panel) return;
+
+    const links = panel.querySelectorAll("a");
+
+    function open() {
+      btn.classList.add("open");
+      overlay.classList.add("open");
+      panel.classList.add("open");
+      btn.setAttribute("aria-label", "Cerrar menú");
+    }
+
+    function close() {
+      btn.classList.remove("open");
+      overlay.classList.remove("open");
+      panel.classList.remove("open");
+      btn.setAttribute("aria-label", "Abrir menú");
+    }
+
+    function toggle() {
+      if (panel.classList.contains("open")) {
+        close();
+      } else {
+        open();
+      }
+    }
+
+    btn.addEventListener("click", toggle);
+    overlay.addEventListener("click", close);
+    links.forEach((link) => link.addEventListener("click", close));
+  }
+
+  document.addEventListener("astro:page-load", setupBurgerMenu);
+</script>

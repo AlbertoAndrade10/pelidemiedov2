@@ -1,0 +1,23 @@
+---
+import MusicContentLayout from "../../layouts/MusicContentLayout.astro";
+import TemplateDittoCustom from "../../components/MusicTemplates/TemplateDittoCustom.astro";
+import cover from "../../assets/images/musiccontent/buitres/DiscoBuitres.webp";
+---
+
+<MusicContentLayout title="Buitres">
+  <TemplateDittoCustom
+    title="Buitres"
+    urlImg={cover.src}
+    logoImg="/ditto-logo.svg"
+    links={{
+      spotify: "https://open.spotify.com/...",
+      appleMusic: "https://music.apple.com/...",
+      youtube: "https://youtube.com/...",
+      itunes: "https://music.apple.com/...",
+      deezer: "https://deezer.com/...",
+      tidal: "https://tidal.com/...",
+      amazonMusic: "https://music.amazon.com/...",
+      youtubeMusic: "https://music.youtube.com/...",
+    }}
+  />
+</MusicContentLayout>

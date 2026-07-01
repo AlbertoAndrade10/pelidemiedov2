@@ -1,0 +1,29 @@
+@reference "tailwindcss";
+
+.dashboard-header {
+  @apply w-full bg-[#1a1a2e] border-b border-[#f077be]/20 px-6 py-4;
+}
+
+.dashboard-header-inner {
+  @apply max-w-6xl mx-auto flex items-center justify-between;
+}
+
+.dashboard-header-left {
+  @apply flex items-center gap-3;
+}
+
+.dashboard-header-logo {
+  @apply text-[#f077be] font-bold text-lg tracking-wider;
+}
+
+.dashboard-header-separator {
+  @apply text-gray-600;
+}
+
+.dashboard-header-title {
+  @apply text-gray-400 text-sm font-medium;
+}
+
+.dashboard-header-logout {
+  @apply text-sm text-gray-400 hover:text-[#f077be] transition-colors duration-200 cursor-pointer bg-transparent border-none;
+}

@@ -1,0 +1,31 @@
+---
+import type { Post as PostType } from "../../modules/posts/types";
+import Post from "./Post.astro";
+import TrackerPost from "./TrackerPost.astro";
+import Ghost from "./Ghost.astro";
+import "./styles/postContent.css";
+
+interface Props {
+  posts: PostType[];
+}
+
+const { posts } = Astro.props;
+---
+
+<div class="principalDiv">
+  <div class="principalDiv-inner">
+    <div class="posts-section">
+      {
+        posts.length > 0 ? (
+          posts.map((post) => <Post post={post} />)
+        ) : (
+          <p>No hay noticias disponibles</p>
+        )
+      }
+    </div>
+    <div class="sidebar-section">
+      <TrackerPost posts={posts} />
+      <Ghost />
+    </div>
+  </div>
+</div>

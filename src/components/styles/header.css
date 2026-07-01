@@ -1,0 +1,13 @@
+@reference 'tailwindcss';
+
+.header {
+    @apply flex items-center justify-center lg:justify-between w-full lg:w-auto p-2 bg-black;
+    @apply rounded-2xl shadow-md;
+    border: 3px solid #f9a8d4;
+    outline: 3px solid #ec4899;
+    outline-offset: -2px;
+}
+
+.logoImg {
+    @apply h-24 lg:h-32 w-auto;
+}

@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import "../components/styles/shows.css";
+---
+
+<div class="showsLayout" style="background-color: rgba(69,6,46,1);">
+  <div class="widgetWrapper">
+    <a
+      class="bit-widget-initializer widget"
+      data-artist-name="id_15640124"
+      data-background-color="rgba(69,6,46,1)"
+      data-separator-color="rgba(245,112,187,1)"
+      data-text-color="rgba(246,248,255,1)"
+      data-button-label-capitalization="uppercase"
+      data-venue-capitalization="uppercase"
+      data-local-dates-position="tab"
+      data-display-lineup="false"
+      data-display-start-time="true"
+      data-social-share-icon="true"
+      data-display-limit="all"
+      data-date-format="MMM. DD YYYY"
+      data-date-orientation="vertical"
+      data-date-border-radius="10px"
+      data-event-ticket-text="Entradas"
+      data-event-rsvp-text="Notifícame"
+      data-follow-section-header-text="¡¡Entérate de los próximos eventos y lanzamientos de PELIDEMIEDO!!"
+      data-follow-section-cta-text="¡Sígueme o vete!"
+      data-play-my-city-header-text="¿Quieres más PELIDEMIEDO?"
+      data-play-my-city-cta-text="¡VEN A MI CIUDAD!"
+      data-language="es"
+      data-app-id="036a8126c6b8de18b0afacaa948aa542"
+      data-bit-logo-position="hidden"
+    />
+  </div>
+</div>
+
+<script>
+  function setupShows() {
+    if (!document.querySelector(".bit-widget-initializer")) return;
+
+    if ((window as any).Bandsintown) {
+      (window as any).Bandsintown.init();
+      return;
+    }
+
+    const s = document.createElement("script");
+    s.src = "https://widgetv3.bandsintown.com/main.min.js";
+    s.charset = "utf-8";
+    s.onload = () => {
+      if ((window as any).Bandsintown) {
+        (window as any).Bandsintown.init();
+      }
+    };
+    document.body.appendChild(s);
+  }
+
+  document.addEventListener("astro:page-load", setupShows);
+</script>

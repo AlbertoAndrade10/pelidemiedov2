@@ -1,0 +1,75 @@
+---
+import Banner from "../components/Banner.astro";
+import Header from "../components/Header.astro";
+import Navbar from "../components/Navbar.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+import "./styles/main-layout.css";
+import "../components/Posts/styles/post.css";
+
+import buttonMinimizar from "../assets/images/custombuttons/BOTON_MINIMIZAR.png";
+import buttonCompleta from "../assets/images/custombuttons/BOTON_COMPLETA.png";
+import buttonCerrar from "../assets/images/custombuttons/BOTON_CERRAR.png";
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <ClientRouter />
+    <title>{"PELIDEMIEDO"}</title>
+  </head>
+  <body>
+    <div class="mainContainer">
+      <!--header -->
+      <div class="flex items-stretch gap-2 lg:gap-4">
+        <Header />
+        <div class="hidden lg:block">
+          <SocialLinks />
+        </div>
+        <div class="hidden lg:block flex-1">
+          <Banner href="/musica/club-de-los-27" />
+        </div>
+      </div>
+
+      <!-- navbar y maincontent -->
+      <div class="navMain">
+        <Navbar />
+        <div class="marcoMainContent">
+          <div class="marcoInternoMainContent">
+            <div class="marcoInternoMainContent-start">
+              <slot name="pink-bar-start" />
+            </div>
+            <div class="flex items-center gap-2 ml-auto">
+              <img src={buttonMinimizar.src} alt="minimizar" class="imgButton" />
+              <img src={buttonCompleta.src} alt="completa" class="imgButton" />
+              <img src={buttonCerrar.src} alt="cerrar" class="imgButton" />
+            </div>
+          </div>
+
+          <main class="flex-1 p-2 overflow-y-auto">
+            <slot />
+          </main>
+        </div>
+      </div>
+      <audio id="click-sound" src="/sounds/xp-click.mp3" preload="auto" style="display:none"></audio>
+    </div>
+  </body>
+</html>
+
+<script is:inline>
+  console.log("click-sound: script loaded");
+  var audio = document.getElementById("click-sound");
+  console.log("click-sound: audio element found?", audio !== null);
+  if (audio) {
+    document.addEventListener("click", function (e) {
+      audio.currentTime = 0;
+      audio.play().catch(function (err) {
+        console.warn("click-sound: play error:", err);
+      });
+    });
+  }
+</script>

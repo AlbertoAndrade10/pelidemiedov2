@@ -1,0 +1,80 @@
+.editor-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.editor-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.editor-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.editor-inline .dashboard-label {
+  margin-bottom: 0;
+}
+
+#editorPublished {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: #f077be;
+  cursor: pointer;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.editor-save-btn {
+  max-width: 200px;
+}
+
+.editor-error {
+  display: none;
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+#editorContainer {
+  border: 1px solid rgba(240, 119, 190, 0.3);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+
+.toastui-editor-defaultUI {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.toastui-editor-main {
+  background: #0d0d1a;
+}

@@ -1,0 +1,80 @@
+---
+import './styles/dashboardLoginForm.css';
+---
+
+<div class="login-card">
+  <div class="login-header">
+    <h1 class="login-title">PELIDEMIEDO</h1>
+  </div>
+
+  <form class="login-form" id="loginForm">
+    <div class="login-field">
+      <label for="email" class="dashboard-label">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="dashboard-input"
+        placeholder="correo@gmail.com"
+        required
+      />
+    </div>
+
+    <div class="login-field">
+      <label for="password" class="dashboard-label">Contraseña</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="dashboard-input"
+        placeholder="••••••••"
+        required
+      />
+    </div>
+
+    <div class="login-error" id="loginError">
+      Credenciales incorrectas. Intenta de nuevo.
+    </div>
+
+    <button type="submit" class="dashboard-btn-primary login-btn">
+      Iniciar Sesión
+    </button>
+  </form>
+</div>
+
+<script>
+  import { signIn } from '../modules/auth';
+  import { ADMIN_POST_ROUTE, AUTH_COOKIE_NAME } from '../modules/auth/constants';
+
+  const form = document.getElementById('loginForm');
+  const errorEl = document.getElementById('loginError');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.style.display = 'none';
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    try {
+      const result = await signIn({ email, password });
+
+      if (!result.success) {
+        errorEl.textContent = result.error || 'Credenciales incorrectas';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      if (result.accessToken) {
+        document.cookie = `${AUTH_COOKIE_NAME}=${result.accessToken}; path=/; max-age=3600; SameSite=Lax`;
+        window.location.href = ADMIN_POST_ROUTE;
+      } else {
+        errorEl.textContent = 'Error: no se pudo obtener el token de acceso';
+        errorEl.style.display = 'block';
+      }
+    } catch (err) {
+      errorEl.textContent = 'Error inesperado: ' + (err.message || 'desconocido');
+      errorEl.style.display = 'block';
+    }
+  });
+</script>

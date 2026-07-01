@@ -1,0 +1,85 @@
+@reference "tailwindcss";
+
+.post-list-container {
+  @apply flex flex-col gap-4;
+}
+
+.post-list-header {
+  @apply flex items-center justify-between;
+}
+
+.post-list-title {
+  @apply text-lg font-semibold text-white;
+}
+
+.post-list-create-btn {
+  @apply bg-gradient-to-r from-[#f077be] to-[#e551a9] text-white text-sm font-medium rounded-lg px-5 py-2.5 transition-all duration-200 hover:brightness-110 hover:shadow-lg hover:shadow-[#f077be]/25 active:scale-[0.98] cursor-pointer border-none;
+}
+
+.post-list-table-wrapper {
+  @apply overflow-x-auto rounded-xl border border-[#f077be]/10;
+}
+
+.post-list-table {
+  @apply w-full text-left;
+}
+
+.post-list-table thead {
+  @apply bg-[#1a1a2e];
+}
+
+.post-list-table th {
+  @apply px-5 py-3.5 text-xs font-semibold text-gray-400 uppercase tracking-wider;
+}
+
+.post-list-table th:last-child {
+  @apply text-right;
+}
+
+.post-row {
+  @apply border-t border-[#f077be]/5 transition-colors duration-150 hover:bg-[#1a1a2e]/50;
+}
+
+.post-title-cell {
+  @apply px-5 py-4 text-sm text-white font-medium;
+}
+
+.post-date-cell {
+  @apply px-5 py-4 text-sm text-gray-400;
+}
+
+.post-slug-cell {
+  @apply px-5 py-4 text-sm text-gray-400 font-mono;
+}
+
+.post-status-cell {
+  @apply px-5 py-4 text-sm;
+}
+
+.post-status-cell[data-published="true"] {
+  @apply text-green-400;
+}
+
+.post-status-cell[data-published="false"] {
+  @apply text-yellow-400;
+}
+
+.post-actions {
+  @apply flex items-center justify-end gap-2 px-5 py-4;
+}
+
+.post-edit-btn {
+  @apply border-none;
+}
+
+.post-delete-btn {
+  @apply border-none;
+}
+
+.post-row-empty {
+  @apply hover:bg-transparent;
+}
+
+.post-empty-cell {
+  @apply px-5 py-12 text-center text-gray-500 text-sm;
+}
