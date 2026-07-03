@@ -4,7 +4,11 @@ import SocialLinks from "./SocialLinks.astro";
 ---
 
 <nav class="lg:hidden">
-  <button class="burger-btn fixed top-0 left-0 z-60" id="burgerBtn" aria-label="Abrir menú">
+  <button
+    class="burger-btn fixed top-0 left-0 z-60"
+    id="burgerBtn"
+    aria-label="Abrir menú"
+  >
     <span class="burger-line"></span>
     <span class="burger-line"></span>
     <span class="burger-line"></span>
@@ -13,13 +17,18 @@ import SocialLinks from "./SocialLinks.astro";
   <div class="burger-overlay" id="burgerOverlay"></div>
 
   <div class="burger-panel" id="burgerPanel">
-    <a class="burger-link" href="/">Inicio</a>
-    <a class="burger-link" href="/noticias">Noticias</a>
-    <a class="burger-link" href="/musica">Música</a>
-    <a class="burger-link" href="/shows">Shows</a>
-    <a class="burger-link" href="/tienda">Tienda</a>
-    <a class="burger-link" href="/newsletter">Newsletter</a>
-    <hr class="burger-separator">
+    <a class="burger-link" href="/">inicio</a>
+    <a class="burger-link" href="/noticias">noticias</a>
+    <a class="burger-link" href="/musica">música</a>
+    <a class="burger-link" href="/shows">shows</a>
+    <a
+      class="burger-link"
+      href="https://pelidemiedo.bandcamp.com/track/club-de-los-27"
+      target="_blank"
+      rel="noopener noreferrer">tienda</a
+    >
+    <a class="burger-link" href="/newsletter">club 27</a>
+    <hr class="burger-separator" />
     <SocialLinks />
   </div>
 </nav>

@@ -31,6 +31,12 @@ interface Props {
   centerImageSize?: ResponsiveSize | number;
   waveTextSize?: ResponsiveSize | number;
   bottomTextSize?: ResponsiveSize | number;
+  leftText?: string;
+  rightText?: string;
+  leftTextSize?: ResponsiveSize | number;
+  rightTextSize?: ResponsiveSize | number;
+  leftTextRotate?: number;
+  rightTextRotate?: number;
 }
 
 const {
@@ -45,6 +51,12 @@ const {
   centerImageSize,
   waveTextSize,
   bottomTextSize,
+  leftText = "",
+  rightText = "",
+  leftTextSize,
+  rightTextSize,
+  leftTextRotate,
+  rightTextRotate,
 } = Astro.props;
 
 const uid = Math.random().toString(36).slice(2, 8);
@@ -134,7 +146,13 @@ const waveTxtCSS = genCSS(`span.wave-char-${uid}`, waveTxtSize, "font-size");
 const bottomTxtSize = resolveSize(bottomTextSize, 36);
 const bottomTxtCSS = genCSS(`.bottom-text-${uid}`, bottomTxtSize, "font-size");
 
-const allStyles = [gifStyles, gifOffsetStyles, centerImgCSS, waveTxtCSS, bottomTxtCSS].join(
+const leftTxtSize = resolveSize(leftTextSize, 28);
+const leftTxtCSS = genCSS(`.left-text-${uid}`, leftTxtSize, "font-size");
+
+const rightTxtSize = resolveSize(rightTextSize, 28);
+const rightTxtCSS = genCSS(`.right-text-${uid}`, rightTxtSize, "font-size");
+
+const allStyles = [gifStyles, gifOffsetStyles, centerImgCSS, waveTxtCSS, bottomTxtCSS, leftTxtCSS, rightTxtCSS].join(
   "\n",
 );
 ---
@@ -167,30 +185,42 @@ const allStyles = [gifStyles, gifOffsetStyles, centerImgCSS, waveTxtCSS, bottomT
   }
 
   <div
-    class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4"
+    class="absolute inset-0 flex flex-row items-center justify-center px-4"
   >
-    <h1 class="waveText">
-      {waveChars.map((ch) => <span class={`wave-char-${uid}`} set:html={ch} />)}
-    </h1>
     {
-      urlSingle ? (
-        <a href={urlSingle} target="_blank" rel="noopener noreferrer">
+      leftText && (
+        <p class={`left-text-${uid} neonText`} style={leftTextRotate !== undefined ? `transform: rotate(${leftTextRotate}deg)` : ""}>{leftText}</p>
+      )
+    }
+    <div class="flex flex-col items-center justify-center gap-4">
+      <h1 class="waveText">
+        {waveChars.map((ch) => <span class={`wave-char-${uid}`} set:html={ch} />)}
+      </h1>
+      {
+        urlSingle ? (
+          <a href={urlSingle} target="_blank" rel="noopener noreferrer">
+            <img
+              src={centerImage.src}
+              alt=""
+              class={`plantilla-center-image center-img-${uid} w-auto object-contain`}
+              style={rotateStyle}
+            />
+          </a>
+        ) : (
           <img
             src={centerImage.src}
             alt=""
             class={`plantilla-center-image center-img-${uid} w-auto object-contain`}
             style={rotateStyle}
           />
-        </a>
-      ) : (
-        <img
-          src={centerImage.src}
-          alt=""
-          class={`plantilla-center-image center-img-${uid} w-auto object-contain`}
-          style={rotateStyle}
-        />
+        )
+      }
+      <p class={`neonText bottom-text-${uid}`}>{bottomText}</p>
+    </div>
+    {
+      rightText && (
+        <p class={`right-text-${uid} neonText`} style={rightTextRotate !== undefined ? `transform: rotate(${rightTextRotate}deg)` : ""}>{rightText}</p>
       )
     }
-    <p class={`neonText bottom-text-${uid}`}>{bottomText}</p>
   </div>
 </div>

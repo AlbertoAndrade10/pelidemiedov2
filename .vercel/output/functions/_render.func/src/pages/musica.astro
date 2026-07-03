@@ -1,0 +1,298 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PlantillaMusic from "../components/shared/PlantillaMusic.astro";
+
+import centerBuitres from "../assets/images/musiccontent/buitres/DiscoBuitres.webp";
+import gifAerobic from "../assets/images/musiccontent/buitres/Aerobic.gif";
+import gifTele from "../assets/images/musiccontent/buitres/Tele.gif";
+import gifElmo from "../assets/images/musiccontent/buitres/ElmoBailarin.gif";
+import gifDumbo from "../assets/images/musiccontent/buitres/BuitresDumbo.gif";
+
+import centerClub27 from "../assets/images/musiccontent/club27/Single27.webp";
+import gifGuitarra from "../assets/images/musiccontent/club27/guitarra_rock_on.gif";
+import gifGuitarGirl from "../assets/images/musiccontent/club27/guitar_girl.gif";
+import gifGato from "../assets/images/musiccontent/club27/gato.gif";
+import bgClub27 from "../assets/images/musiccontent/background_video_music_content.gif";
+import bgBuitres from "../assets/images/musiccontent/buitres/background_buitres.gif";
+
+const totalSections = 3;
+---
+
+<style>
+  :global(main) {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 0 !important;
+  }
+</style>
+
+<MainLayout title="Música">
+  <div class="music-sections relative w-full h-full overflow-y-auto">
+    <div class="sticky top-0 w-full overflow-hidden" style="height: 100%">
+      <div class="plantilla-section absolute inset-0">
+        <PlantillaMusic
+          backgroundImage={bgBuitres}
+          centerImage={centerBuitres}
+          topText="SEGUNDO SINGLE!!123"
+          waveText="SEGUNDO SINGLE!!123"
+          bottomText="BUITRES"
+          centerImageSize={{ base: 180, md: 240, lg: 300 }}
+          waveTextSize={{ base: 24, sm: 30, md: 36, lg: 48 }}
+          bottomTextSize={{ base: 20, md: 28, lg: 36 }}
+          leftText="¡NO DESCUARTICEIS MI TIEMPO!"
+          leftTextSize={{ base: 20, md: 28, lg: 36 }}
+          rightText="¡VUELO INCLUSO CONTRA EL VIENTO!"
+          rightTextSize={{ base: 20, md: 28, lg: 36 }}
+          leftTextRotate={-15}
+          rightTextRotate={15}
+          urlSingle="/musica/buitres"
+          mainRotate={5}
+          gifs={[
+            {
+              src: gifAerobic,
+              position: "bottom-left",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 150,
+                xl: 170,
+                "2xl": 170,
+              },
+              rotate: 0,
+            },
+            {
+              src: gifTele,
+              position: "top-left",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 150,
+                xl: 170,
+                "2xl": 170,
+              },
+              rotate: -15,
+            },
+            {
+              src: gifElmo,
+              position: "bottom-right",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 150,
+                xl: 170,
+                "2xl": 170,
+              },
+              rotate: 15,
+            },
+            {
+              src: gifDumbo,
+              position: "top-right",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 150,
+                xl: 170,
+                "2xl": 170,
+              },
+              rotate: 0,
+            },
+          ]}
+        />
+      </div>
+      <div class="plantilla-section absolute inset-0">
+        <PlantillaMusic
+          backgroundImage={bgClub27}
+          centerImage={centerClub27}
+          topText="PRIMER SINGLE!!1"
+          waveText="PRIMER SINGLE!!1"
+          bottomText="CLUB DE LOS 27"
+          centerImageSize={{ base: 180, md: 240, lg: 300 }}
+          waveTextSize={{ base: 24, sm: 30, md: 36, lg: 48 }}
+          bottomTextSize={{ base: 20, md: 28, lg: 36 }}
+          urlSingle="/musica/club-de-los-27"
+          mainRotate={0}
+          gifs={[
+            {
+              src: gifGuitarra,
+              position: "top-left",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 110,
+                xl: 170,
+                "2xl": 170,
+              },
+            },
+            {
+              src: gifGuitarGirl,
+              position: "bottom-left",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 110,
+                xl: 170,
+                "2xl": 170,
+              },
+            },
+            {
+              src: gifGato,
+              position: "bottom-right",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 180,
+                xl: 200,
+                "2xl": 200,
+              },
+            },
+          ]}
+        />
+      </div>
+    </div>
+    <div style="height: 100%"></div>
+  </div>
+</MainLayout>
+
+<script>
+  import gsap from "gsap";
+
+  function init() {
+    const container = document.querySelector(
+      ".music-sections",
+    ) as HTMLElement | null;
+    if (!container) return;
+
+    const sections = Array.from(
+      container.querySelectorAll(".plantilla-section"),
+    ) as HTMLElement[];
+    const N = sections.length;
+
+    let currentVisibleIdx = -1;
+    let jinggleTl: any = null;
+    let previewClone: HTMLElement | null = null;
+
+    function startJinggle(visibleIdx: number) {
+      if (jinggleTl) stopJinggle();
+
+      const wrapper = sections[visibleIdx].querySelector(
+        ".w-full.h-full.relative",
+      ) as HTMLElement;
+      const contentDiv = wrapper?.querySelector(
+        ".absolute.inset-0.flex",
+      ) as HTMLElement;
+      if (!wrapper || !contentDiv) return;
+
+      const currentImg = contentDiv.querySelector(
+        ".plantilla-center-image",
+      ) as HTMLElement | null;
+
+      if (currentImg) {
+        jinggleTl = gsap.fromTo(
+          currentImg,
+          { rotation: 5 },
+          {
+            rotation: -3,
+            duration: 1,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+          },
+        );
+
+        currentImg.addEventListener("mouseenter", () => {
+          if (jinggleTl) jinggleTl.pause();
+        });
+        currentImg.addEventListener("mouseleave", () => {
+          if (jinggleTl) jinggleTl.resume();
+        });
+      }
+
+      const nextImg =
+        visibleIdx + 1 < N
+          ? (sections[visibleIdx + 1]?.querySelector(
+              ".plantilla-center-image",
+            ) as HTMLElement | null)
+          : null;
+
+      if (!nextImg) return;
+
+      const c = document.createElement("div");
+      c.style.cssText = `
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      `;
+
+      const cloneImg = nextImg.cloneNode(true) as HTMLElement;
+      cloneImg.style.opacity = "1";
+      cloneImg.style.transform = "rotate(6deg)";
+      c.appendChild(cloneImg);
+      wrapper.insertBefore(c, contentDiv);
+      previewClone = c;
+    }
+
+    function stopJinggle() {
+      if (jinggleTl) {
+        jinggleTl.kill();
+        jinggleTl = null;
+      }
+      if (previewClone) {
+        previewClone.remove();
+        previewClone = null;
+      }
+    }
+
+    function update() {
+      const H = container!.clientHeight;
+      const scrollTop = container!.scrollTop;
+
+      let newVisibleIdx = -1;
+
+      sections.forEach((section, i) => {
+        const entryStart = (i - 1) * H;
+        const entryEnd = i * H;
+        const exitEnd = (i + 1) * H;
+
+        let opacity;
+
+        if (scrollTop >= exitEnd) {
+          opacity = 0;
+        } else if (scrollTop >= entryEnd) {
+          opacity = i === N - 1 ? 1 : 1 - (scrollTop - entryEnd) / H;
+        } else if (scrollTop > entryStart) {
+          opacity = i === 0 ? 1 : (scrollTop - entryStart) / H;
+        } else {
+          opacity = i === 0 ? 1 : 0;
+        }
+
+        section.style.opacity = String(Math.max(0, Math.min(1, opacity)));
+        section.style.pointerEvents = opacity >= 0.05 ? "auto" : "none";
+
+        if (opacity >= 1) newVisibleIdx = i;
+      });
+
+      if (newVisibleIdx !== currentVisibleIdx) {
+        stopJinggle();
+        currentVisibleIdx = newVisibleIdx;
+        if (currentVisibleIdx >= 0) startJinggle(currentVisibleIdx);
+      }
+    }
+
+    container.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  document.addEventListener("astro:page-load", init);
+  init();
+</script>

@@ -9,9 +9,16 @@
   padding: clamp(8px, 1vw, 16px);
   padding-left: 6vw;
   color: #fdf8ff;
+  background-color: #2678d2;
   background-size: cover;
   background-position: center;
   border-radius: 0 0 0.75rem 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .principalDiv {
+    background-image: var(--bg-img);
+  }
 }
 
 #mlb2-37346798.ml-form-embedContainer {

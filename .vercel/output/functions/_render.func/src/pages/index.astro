@@ -1,0 +1,103 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<style>
+  :global(main) {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 0 !important;
+    margin-top: -0.4rem;
+  }
+</style>
+
+<MainLayout title="Inicio">
+  <div class="relative w-full h-full">
+    <video
+      id="bgVideo"
+      src="/videos/Buitres.mp4"
+      autoplay
+      muted
+      loop
+      class="absolute inset-0 w-full h-full object-cover cursor-pointer rounded-b-xl"
+    ></video>
+    <button
+      id="muteBtn"
+      class="absolute bottom-4 right-4 z-10 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+    >
+      <span id="muteIconOn"><Icon name="lucide:volume-2" class="size-5" /></span
+      >
+      <span id="muteIconOff" class="hidden"
+        ><Icon name="lucide:volume-x" class="size-5" /></span
+      >
+    </button>
+  </div>
+</MainLayout>
+
+<script>
+  (() => {
+    const video = document.getElementById("bgVideo");
+    const btn = document.getElementById("muteBtn");
+    const iconOn = document.getElementById("muteIconOn");
+    const iconOff = document.getElementById("muteIconOff");
+    if (!video || !btn || !iconOn || !iconOff) return;
+
+    const STORAGE_KEY = "pelidemiedo_video_unmuted";
+
+    let userToggledMute = false;
+    let firstLoopDone = false;
+    let maxTime = 0;
+    let prevTime = 0;
+
+    const updateIcon = () => {
+      iconOn.classList.toggle("hidden", video.muted);
+      iconOff.classList.toggle("hidden", !video.muted);
+    };
+
+    if (sessionStorage.getItem(STORAGE_KEY)) {
+      video.muted = false;
+    }
+    updateIcon();
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      userToggledMute = true;
+      video.muted = !video.muted;
+      updateIcon();
+    });
+
+    video.addEventListener("click", () => {
+      window.open("https://www.youtube.com/watch?v=v9sxoDS-C0c", "_blank");
+    });
+
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime > maxTime) {
+        maxTime = video.currentTime;
+      }
+
+      const wrapped = video.currentTime < prevTime - 0.5 && maxTime > 3;
+      const duration = video.duration;
+      const hasProgressed =
+        duration > 0 && isFinite(duration)
+          ? maxTime > duration * 0.7
+          : maxTime > 3;
+
+      if (
+        !firstLoopDone &&
+        hasProgressed &&
+        (wrapped || video.currentTime < 0.5)
+      ) {
+        firstLoopDone = true;
+        sessionStorage.setItem(STORAGE_KEY, "true");
+        if (!userToggledMute) {
+          video.muted = false;
+          updateIcon();
+        }
+      }
+
+      prevTime = video.currentTime;
+    });
+  })();
+</script>

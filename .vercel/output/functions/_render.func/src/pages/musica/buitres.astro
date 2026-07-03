@@ -1,0 +1,26 @@
+---
+import MusicContentLayout from "../../layouts/MusicContentLayout.astro";
+import TemplateDittoCustom from "../../components/MusicTemplates/TemplateDittoCustom.astro";
+import cover from "../../assets/images/musiccontent/buitres/DiscoBuitres.webp";
+---
+
+<MusicContentLayout title="Buitres">
+  <TemplateDittoCustom
+    title="BUITRES"
+    urlImg={cover.src}
+    logoImg="/ditto-logo.svg"
+    links={{
+      spotify:
+        "https://open.spotify.com/intl-es/track/2NMTa8NaolZzb5wqznq3CK?si=a199d5db37bd4aa4",
+      appleMusic: "https://music.apple.com/us/artist/pelidemiedo/1885963169",
+      bandcamp: "https://pelidemiedo.bandcamp.com/track/buitres",
+      youtube: "https://youtu.be/v9sxoDS-C0c?si=aKUJnrt5uT1rVlbL",
+      deezer: "https://link.deezer.com/s/33IYQBEx4zfUsjpb9rNzk",
+      tidal: "https://tidal.com/album/538235971/u",
+      amazonMusic:
+        "https://music.amazon.com/tracks/B0H6XZHNW2?marketplaceId=ATVPDKIKX0DER&musicTerritory=US&ref=dm_sh_y3Bu4NCbYA1YpQkwms4ncDocY",
+      youtubeMusic:
+        "https://music.youtube.com/playlist?list=OLAK5uy_n2L4HaBZoUjan6fJySsRPbpuZhvoi1K3c&si=J1RwxYVDi533SdUv",
+    }}
+  />
+</MusicContentLayout>

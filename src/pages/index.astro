@@ -14,82 +14,159 @@ import { Icon } from "astro-icon/components";
 </style>
 
 <MainLayout title="Inicio">
-  <div class="relative w-full h-full">
+  <div class="relative w-full h-full overflow-hidden">
     <video
-      id="bgVideo"
-      src="/videos/Club27.mp4"
+      id="bgBlurVideo"
+      src="/videos/Buitres.mp4"
       autoplay
       muted
       loop
-      class="absolute inset-0 w-full h-full object-cover cursor-pointer rounded-b-xl"
+      playsinline
+      preload="auto"
+      class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 pointer-events-none"
+    ></video>
+    <video
+      id="bgVideo"
+      src="/videos/Buitres.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      class="absolute inset-0 w-full h-full object-contain cursor-pointer rounded-b-xl"
     ></video>
     <button
       id="muteBtn"
       class="absolute bottom-4 right-4 z-10 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
     >
-      <span id="muteIconOn"><Icon name="lucide:volume-2" class="size-5" /></span>
-      <span id="muteIconOff" class="hidden"><Icon name="lucide:volume-x" class="size-5" /></span>
+      <span id="muteIconOn"><Icon name="lucide:volume-2" class="size-5" /></span
+      >
+      <span id="muteIconOff" class="hidden"
+        ><Icon name="lucide:volume-x" class="size-5" /></span
+      >
     </button>
   </div>
 </MainLayout>
 
-<script>
-  (() => {
-    const video = document.getElementById("bgVideo");
-    const btn = document.getElementById("muteBtn");
-    const iconOn = document.getElementById("muteIconOn");
-    const iconOff = document.getElementById("muteIconOff");
-    if (!video || !btn || !iconOn || !iconOff) return;
+<script is:inline>
+  (function () {
+    function initBgVideo() {
+      var video = document.getElementById("bgVideo");
+      var btn = document.getElementById("muteBtn");
+      var iconOn = document.getElementById("muteIconOn");
+      var iconOff = document.getElementById("muteIconOff");
+      if (!video || !btn || !iconOn || !iconOff) return;
+      if (video.dataset.initialized) return;
+      video.dataset.initialized = "true";
 
-    const STORAGE_KEY = "pelidemiedo_video_unmuted";
+      var STORAGE_KEY = "pelidemiedo_video_unmuted";
+      var userToggledMute = false;
+      var firstLoopDone = false;
+      var maxTime = 0;
+      var prevTime = 0;
 
-    let userToggledMute = false;
-    let firstLoopDone = false;
-    let maxTime = 0;
-    let prevTime = 0;
+      var updateIcon = function () {
+        iconOn.classList.toggle("hidden", video.muted);
+        iconOff.classList.toggle("hidden", !video.muted);
+      };
 
-    const updateIcon = () => {
-      iconOn.classList.toggle("hidden", video.muted);
-      iconOff.classList.toggle("hidden", !video.muted);
-    };
+      var startPlayback = function () {
+        video.play().catch(function (err) {
+          console.warn("pelidemiedo video play:", err);
+        });
+      };
 
-    if (sessionStorage.getItem(STORAGE_KEY)) {
-      video.muted = false;
-    }
-    updateIcon();
+      if (video.readyState === 0) {
+        video.src = "/videos/Buitres.mp4";
+        video.load();
+      }
 
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      userToggledMute = true;
-      video.muted = !video.muted;
+      if (video.readyState >= 3) {
+        startPlayback();
+      } else {
+        video.addEventListener("canplay", startPlayback, { once: true });
+      }
+
+      if (sessionStorage.getItem(STORAGE_KEY)) {
+        video.muted = false;
+      }
       updateIcon();
-    });
 
-    video.addEventListener("click", () => {
-      window.open("https://www.youtube.com/watch?v=cxkHspKDOBM", "_blank");
-    });
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        userToggledMute = true;
+        video.muted = !video.muted;
+        updateIcon();
+      });
 
-    video.addEventListener("timeupdate", () => {
-      if (video.currentTime > maxTime) {
-        maxTime = video.currentTime;
-      }
+      video.addEventListener("click", function () {
+        window.open("https://www.youtube.com/watch?v=v9sxoDS-C0c", "_blank");
+      });
 
-      const wrapped = video.currentTime < prevTime - 0.5 && maxTime > 3;
-      const duration = video.duration;
-      const hasProgressed = duration > 0 && isFinite(duration)
-        ? maxTime > duration * 0.7
-        : maxTime > 3;
-
-      if (!firstLoopDone && hasProgressed && (wrapped || video.currentTime < 0.5)) {
-        firstLoopDone = true;
-        sessionStorage.setItem(STORAGE_KEY, "true");
-        if (!userToggledMute) {
-          video.muted = false;
-          updateIcon();
+      video.addEventListener("timeupdate", function () {
+        if (video.currentTime > maxTime) {
+          maxTime = video.currentTime;
         }
+
+        var wrapped = video.currentTime < prevTime - 0.5 && maxTime > 3;
+        var duration = video.duration;
+        var hasProgressed =
+          duration > 0 && isFinite(duration)
+            ? maxTime > duration * 0.7
+            : maxTime > 3;
+
+        if (
+          !firstLoopDone &&
+          hasProgressed &&
+          (wrapped || video.currentTime < 0.5)
+        ) {
+          firstLoopDone = true;
+          sessionStorage.setItem(STORAGE_KEY, "true");
+          if (!userToggledMute) {
+            video.muted = false;
+            updateIcon();
+          }
+        }
+
+        prevTime = video.currentTime;
+      });
+    }
+
+    initBgVideo();
+
+    function initBgBlurVideo() {
+      var blurVideo = document.getElementById("bgBlurVideo");
+      if (!blurVideo) return;
+      if (blurVideo.dataset.initialized) return;
+      blurVideo.dataset.initialized = "true";
+
+      var startBlurPlayback = function () {
+        blurVideo.play().catch(function (err) {
+          console.warn("pelidemiedo blur video play:", err);
+        });
+      };
+
+      if (blurVideo.readyState === 0) {
+        blurVideo.src = "/videos/Buitres.mp4";
+        blurVideo.load();
       }
 
-      prevTime = video.currentTime;
-    });
+      if (blurVideo.readyState >= 3) {
+        startBlurPlayback();
+      } else {
+        blurVideo.addEventListener("canplay", startBlurPlayback, { once: true });
+      }
+    }
+
+    initBgBlurVideo();
+
+    if (!document.documentElement.dataset.bgVideoInit) {
+      document.documentElement.dataset.bgVideoInit = "true";
+      document.addEventListener("astro:after-swap", function () {
+        initBgVideo();
+        initBgBlurVideo();
+      });
+    }
   })();
 </script>
+

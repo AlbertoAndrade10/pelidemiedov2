@@ -1,0 +1,1 @@
+import{s as t,A as o,L as n}from"./constants.C-HqKET5.js";const a=document.getElementById("logoutBtn");a.addEventListener("click",async()=>{await t(),document.cookie=`${o}=; path=/; max-age=0`,window.location.href=n});
