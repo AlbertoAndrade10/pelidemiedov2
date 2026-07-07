@@ -22,7 +22,7 @@ import { Icon } from "astro-icon/components";
       muted
       loop
       playsinline
-      preload="none"
+      preload="auto"
       class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 pointer-events-none"
     ></video>
     <video
@@ -32,7 +32,7 @@ import { Icon } from "astro-icon/components";
       muted
       loop
       playsinline
-      preload="none"
+      preload="auto"
       class="absolute inset-0 w-full h-full object-contain cursor-pointer rounded-b-xl"
     ></video>
     <button
@@ -50,27 +50,32 @@ import { Icon } from "astro-icon/components";
 
 <script is:inline>
   (function () {
-    var videoPromise = fetch("/videos/Buitres.mp4")
-      .then(function (res) {
-        return res.blob();
-      })
-      .then(function (blob) {
-        return URL.createObjectURL(blob);
-      })
-      .catch(function () {
-        return "/videos/Buitres.mp4";
-      });
+    var STORAGE_KEY = "pelidemiedo_video_unmuted";
 
-    function initBgVideo() {
+    function connectBlur(mainVideo) {
+      var blurVideo = document.getElementById("bgBlurVideo");
+      if (!blurVideo) return;
+      if (mainVideo.captureStream) {
+        try {
+          blurVideo.srcObject = mainVideo.captureStream();
+          blurVideo.play().catch(function () {});
+          return;
+        } catch (e) {
+          console.warn("captureStream error:", e);
+        }
+      }
+    }
+
+    function init() {
       var video = document.getElementById("bgVideo");
       var btn = document.getElementById("muteBtn");
       var iconOn = document.getElementById("muteIconOn");
       var iconOff = document.getElementById("muteIconOff");
       if (!video || !btn || !iconOn || !iconOff) return;
-      if (video.dataset.initialized) return;
-      video.dataset.initialized = "true";
 
-      var STORAGE_KEY = "pelidemiedo_video_unmuted";
+      if (video.dataset.init) return;
+      video.dataset.init = "1";
+
       var userToggledMute = false;
       var firstLoopDone = false;
       var maxTime = 0;
@@ -81,21 +86,15 @@ import { Icon } from "astro-icon/components";
         iconOff.classList.toggle("hidden", !video.muted);
       };
 
-      var startPlayback = function () {
-        video.play().catch(function (err) {
-          console.warn("pelidemiedo video play:", err);
-        });
-      };
+      video.play().catch(function () {});
 
-      videoPromise.then(function (url) {
-        video.src = url;
-        video.load();
-        if (video.readyState >= 3) {
-          startPlayback();
-        } else {
-          video.addEventListener("canplay", startPlayback, { once: true });
-        }
-      });
+      video.addEventListener(
+        "playing",
+        function () {
+          connectBlur(video);
+        },
+        { once: true }
+      );
 
       if (sessionStorage.getItem(STORAGE_KEY)) {
         video.muted = false;
@@ -110,7 +109,7 @@ import { Icon } from "astro-icon/components";
       });
 
       video.addEventListener("click", function () {
-        window.open("https://www.youtube.com/watch?v=v9sxoDS-C0c", "_blank");
+        window.open("https://www.youtube.com/watch?v=F9Xb3ZYk4Ro&list=RDF9Xb3ZYk4Ro", "_blank");
       });
 
       video.addEventListener("timeupdate", function () {
@@ -142,40 +141,11 @@ import { Icon } from "astro-icon/components";
       });
     }
 
-    function initBgBlurVideo() {
-      var blurVideo = document.getElementById("bgBlurVideo");
-      if (!blurVideo) return;
-      if (blurVideo.dataset.initialized) return;
-      blurVideo.dataset.initialized = "true";
+    init();
 
-      var startBlurPlayback = function () {
-        blurVideo.play().catch(function (err) {
-          console.warn("pelidemiedo blur video play:", err);
-        });
-      };
-
-      videoPromise.then(function (url) {
-        blurVideo.src = url;
-        blurVideo.load();
-        if (blurVideo.readyState >= 3) {
-          startBlurPlayback();
-        } else {
-          blurVideo.addEventListener("canplay", startBlurPlayback, {
-            once: true,
-          });
-        }
-      });
-    }
-
-    initBgVideo();
-    initBgBlurVideo();
-
-    if (!document.documentElement.dataset.bgVideoInit) {
-      document.documentElement.dataset.bgVideoInit = "true";
-      document.addEventListener("astro:after-swap", function () {
-        initBgVideo();
-        initBgBlurVideo();
-      });
-    }
+    setTimeout(function () {
+      var video = document.getElementById("bgVideo");
+      if (video && video.paused) video.play().catch(function () {});
+    }, 500);
   })();
 </script>
