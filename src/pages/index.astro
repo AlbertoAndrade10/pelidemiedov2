@@ -22,7 +22,7 @@ import { Icon } from "astro-icon/components";
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
       class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 pointer-events-none"
     ></video>
     <video
@@ -32,7 +32,7 @@ import { Icon } from "astro-icon/components";
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
       class="absolute inset-0 w-full h-full object-contain cursor-pointer rounded-b-xl"
     ></video>
     <button
@@ -50,6 +50,17 @@ import { Icon } from "astro-icon/components";
 
 <script is:inline>
   (function () {
+    var videoPromise = fetch("/videos/Buitres.mp4")
+      .then(function (res) {
+        return res.blob();
+      })
+      .then(function (blob) {
+        return URL.createObjectURL(blob);
+      })
+      .catch(function () {
+        return "/videos/Buitres.mp4";
+      });
+
     function initBgVideo() {
       var video = document.getElementById("bgVideo");
       var btn = document.getElementById("muteBtn");
@@ -76,16 +87,15 @@ import { Icon } from "astro-icon/components";
         });
       };
 
-      if (video.readyState === 0) {
-        video.src = "/videos/Buitres.mp4";
+      videoPromise.then(function (url) {
+        video.src = url;
         video.load();
-      }
-
-      if (video.readyState >= 3) {
-        startPlayback();
-      } else {
-        video.addEventListener("canplay", startPlayback, { once: true });
-      }
+        if (video.readyState >= 3) {
+          startPlayback();
+        } else {
+          video.addEventListener("canplay", startPlayback, { once: true });
+        }
+      });
 
       if (sessionStorage.getItem(STORAGE_KEY)) {
         video.muted = false;
@@ -132,8 +142,6 @@ import { Icon } from "astro-icon/components";
       });
     }
 
-    initBgVideo();
-
     function initBgBlurVideo() {
       var blurVideo = document.getElementById("bgBlurVideo");
       if (!blurVideo) return;
@@ -146,18 +154,20 @@ import { Icon } from "astro-icon/components";
         });
       };
 
-      if (blurVideo.readyState === 0) {
-        blurVideo.src = "/videos/Buitres.mp4";
+      videoPromise.then(function (url) {
+        blurVideo.src = url;
         blurVideo.load();
-      }
-
-      if (blurVideo.readyState >= 3) {
-        startBlurPlayback();
-      } else {
-        blurVideo.addEventListener("canplay", startBlurPlayback, { once: true });
-      }
+        if (blurVideo.readyState >= 3) {
+          startBlurPlayback();
+        } else {
+          blurVideo.addEventListener("canplay", startBlurPlayback, {
+            once: true,
+          });
+        }
+      });
     }
 
+    initBgVideo();
     initBgBlurVideo();
 
     if (!document.documentElement.dataset.bgVideoInit) {
@@ -169,4 +179,3 @@ import { Icon } from "astro-icon/components";
     }
   })();
 </script>
-
