@@ -15,38 +15,27 @@ import { Icon } from "astro-icon/components";
 
 <MainLayout title="Inicio">
   <div class="relative w-full h-full overflow-hidden">
-    <video
+    <img
       id="bgBlurVideo"
-      src="/videos/Buitres.mp4"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
+      src="/videos/AAA2.gif"
       class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 pointer-events-none"
-    ></video>
-    <video
-      id="bgVideo"
-      src="/videos/Buitres.mp4"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      class="absolute inset-0 w-full h-full object-contain cursor-pointer rounded-b-xl"
-    ></video>
-    <button
-      id="muteBtn"
-      class="absolute bottom-4 right-4 z-10 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-    >
-      <span id="muteIconOn"><Icon name="lucide:volume-2" class="size-5" /></span
-      >
-      <span id="muteIconOff" class="hidden"
-        ><Icon name="lucide:volume-x" class="size-5" /></span
-      >
-    </button>
+    />
   </div>
-</MainLayout>
+  <img
+    id="bgVideo"
+    src="/videos/AAA2.gif"
+    class="absolute inset-0 w-full h-full object-contain cursor-pointer rounded-b-xl"
+  /></MainLayout
+>
+<!-- <button
+  id="muteBtn"
+  class="absolute bottom-4 right-4 z-10 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+>
+  <span id="muteIconOn"><Icon name="lucide:volume-2" class="size-5" /></span>
+  <span id="muteIconOff" class="hidden"
+    ><Icon name="lucide:volume-x" class="size-5" /></span
+  >
+</button> -->
 
 <script is:inline>
   (function () {
@@ -68,10 +57,16 @@ import { Icon } from "astro-icon/components";
 
     function init() {
       var video = document.getElementById("bgVideo");
+      if (!video) return;
+
+      video.addEventListener("click", function () {
+        window.open("https://www.youtube.com/watch?v=F9Xb3ZYk4Ro", "_blank");
+      });
+
       var btn = document.getElementById("muteBtn");
       var iconOn = document.getElementById("muteIconOn");
       var iconOff = document.getElementById("muteIconOff");
-      if (!video || !btn || !iconOn || !iconOff) return;
+      if (!btn || !iconOn || !iconOff) return;
 
       if (video.dataset.init) return;
       video.dataset.init = "1";
@@ -93,7 +88,7 @@ import { Icon } from "astro-icon/components";
         function () {
           connectBlur(video);
         },
-        { once: true }
+        { once: true },
       );
 
       if (sessionStorage.getItem(STORAGE_KEY)) {
@@ -106,10 +101,6 @@ import { Icon } from "astro-icon/components";
         userToggledMute = true;
         video.muted = !video.muted;
         updateIcon();
-      });
-
-      video.addEventListener("click", function () {
-        window.open("https://www.youtube.com/watch?v=F9Xb3ZYk4Ro", "_blank");
       });
 
       video.addEventListener("timeupdate", function () {
