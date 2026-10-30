@@ -1,0 +1,25 @@
+---
+import MusicContentLayout from "../../layouts/MusicContentLayout.astro";
+import TemplateDittoCustom from "../../components/MusicTemplates/TemplateDittoCustom.astro";
+import cover from "../../assets/images/musiccontent/club27/Single27.webp";
+---
+
+<MusicContentLayout title="Nuevo Tema">
+    <TemplateDittoCustom
+        title="NOVIA ZOMBIE"
+        urlImg={cover.src}
+        logoImg="/ditto-logo.svg"
+        links={{
+            bandcamp: "https://pelidemiedo.bandcamp.com/",
+            spotify:
+                "https://open.spotify.com/intl-es/artist/1xEb53oiPHV1mUSeD1XjgL",
+            youtube: "https://www.youtube.com/channel/UCp_lUTvvda2JUufoVJ0iLmA",
+            youtubeMusic: "https://music.youtube.com/watch?v=O8IzWjOohOI",
+            deezer: "https://www.deezer.com/es/track/3907050151",
+            appleMusic:
+                "https://music.apple.com/us/album/club-de-los-27/1885963159?i=1885963170",
+            tidal: "https://tidal.com/album/507935304/track/507935307",
+            amazonMusic: "https://music.amazon.com/tracks/B0GSXKCW24/",
+        }}
+    />
+</MusicContentLayout>

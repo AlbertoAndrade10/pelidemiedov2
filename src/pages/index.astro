@@ -15,27 +15,34 @@ import { Icon } from "astro-icon/components";
 
 <MainLayout title="Inicio">
   <div class="relative w-full h-full overflow-hidden">
-    <img
+    <video
       id="bgBlurVideo"
-      src="/videos/AAA3.gif"
+      src="/videos/NoviaZombie.mp4"
       class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 pointer-events-none"
-    />
+      muted
+      loop></video>
+
+    <button
+      id="muteBtn"
+      class="absolute bottom-4 right-4 z-10 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+    >
+      <span id="muteIconOn"><Icon name="lucide:volume-2" class="size-5" /></span
+      >
+      <span id="muteIconOff" class="hidden"
+        ><Icon name="lucide:volume-x" class="size-5" /></span
+      >
+    </button>
   </div>
-  <img
-    id="bgVideo"
-    src="/videos/AAA3.gif"
-    class="absolute inset-0 w-full h-full object-contain cursor-pointer rounded-b-xl"
-  /></MainLayout
->
-<!-- <button
-  id="muteBtn"
-  class="absolute bottom-4 right-4 z-10 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
->
-  <span id="muteIconOn"><Icon name="lucide:volume-2" class="size-5" /></span>
-  <span id="muteIconOff" class="hidden"
-    ><Icon name="lucide:volume-x" class="size-5" /></span
-  >
-</button> -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="relative h-full w-fit max-w-full">
+      <video
+        id="bgVideo"
+        src="/videos/NoviaZombie.mp4"
+        class="h-full w-auto max-w-full object-contain cursor-pointer"
+        loop></video>
+    </div>
+  </div>
+</MainLayout>
 
 <script is:inline>
   (function () {
@@ -60,7 +67,7 @@ import { Icon } from "astro-icon/components";
       if (!video) return;
 
       video.addEventListener("click", function () {
-        window.open("https://www.youtube.com/watch?v=F9Xb3ZYk4Ro", "_blank");
+        window.open("https://www.youtube.com/@pelidemiedo", "_blank");
       });
 
       var btn = document.getElementById("muteBtn");

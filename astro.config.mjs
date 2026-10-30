@@ -10,6 +10,11 @@ export default defineConfig({
   adapter: vercel(),
   vite: {
       plugins: [tailwindcss()],
+      server: {
+        watch: {
+          ignored: ["**/.vercel/**", "**/dist/**"],
+        },
+      },
   },
   integrations: [icon()],
   devToolbar: { enabled: false },

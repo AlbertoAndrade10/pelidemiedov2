@@ -2,12 +2,23 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import PlantillaMusic from "../components/shared/PlantillaMusic.astro";
 
+//novia-zombie imports
+import bosque from "../assets/images/musiccontent/novia_zombie/BOSQUE.gif";
+import noviaCadaver from "../assets/images/musiccontent/novia_zombie/novia-cadaver.gif";
+import partitura from "../assets/images/musiccontent/novia_zombie/partitura.gif";
+import rosaAmarilla from "../assets/images/musiccontent/novia_zombie/rosa-amarilla.gif";
+import bgNoviaZombie from "../assets/images/musiccontent/novia_zombie/fondo_novia_zombie_musica.gif";
+import caratulaNoviaZombie from "../assets/images/musiccontent/novia_zombie/novia_zombie_portada.jpeg";
+
+
+//buitres imports
 import centerBuitres from "../assets/images/musiccontent/buitres/DiscoBuitres.webp";
 import gifAerobic from "../assets/images/musiccontent/buitres/Aerobic.gif";
 import gifTele from "../assets/images/musiccontent/buitres/Tele.gif";
 import gifElmo from "../assets/images/musiccontent/buitres/ElmoBailarin.gif";
 import gifDumbo from "../assets/images/musiccontent/buitres/BuitresDumbo.gif";
 
+//club27 imports
 import centerClub27 from "../assets/images/musiccontent/club27/Single27.webp";
 import gifGuitarra from "../assets/images/musiccontent/club27/guitarra_rock_on.gif";
 import gifGuitarGirl from "../assets/images/musiccontent/club27/guitar_girl.gif";
@@ -30,6 +41,71 @@ const totalSections = 3;
 <MainLayout title="Música">
   <div class="music-sections relative w-full h-full overflow-y-auto">
     <div class="sticky top-0 w-full overflow-hidden" style="height: 100%">
+      <div class="plantilla-section absolute inset-0">
+        <PlantillaMusic
+          backgroundImage={bgNoviaZombie}
+          centerImage={caratulaNoviaZombie}
+          topText="TERCER SINGLE!!1"
+          waveText="TERCER SINGLE!!1"
+          bottomText="NOVIA ZOMBI"
+          centerImageSize={{ base: 180, md: 240, lg: 300 }}
+          waveTextSize={{ base: 24, sm: 30, md: 36, lg: 48 }}
+          bottomTextSize={{ base: 20, md: 28, lg: 36 }}
+          urlSingle="https://ditto.fm/novia-zombi"
+          mainRotate={0}
+          gifs={[
+            {
+              src: noviaCadaver,
+              position: "top-left",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 110,
+                xl: 170,
+                "2xl": 170,
+              },
+            },
+
+            {
+              src: bosque,
+              position: "top-right",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 110,
+                xl: 170,
+                "2xl": 170,
+              },
+            },
+            {
+              src: partitura,
+              position: "bottom-left",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 110,
+                xl: 170,
+                "2xl": 170,
+              },
+            },
+            {
+              src: rosaAmarilla,
+              position: "bottom-right",
+              size: {
+                base: "hidden",
+                sm: "hidden",
+                md: "hidden",
+                lg: 180,
+                xl: 200,
+                "2xl": 200,
+              },
+            },
+          ]}
+        />
+      </div>
       <div class="plantilla-section absolute inset-0">
         <PlantillaMusic
           backgroundImage={bgBuitres}
@@ -153,7 +229,7 @@ const totalSections = 3;
         />
       </div>
     </div>
-    <div style="height: 100%"></div>
+    <div style={`height: ${(totalSections - 1) * 100}%`}></div>
   </div>
 </MainLayout>
 
@@ -171,14 +247,16 @@ const totalSections = 3;
     ) as HTMLElement[];
     const N = sections.length;
 
-    let currentVisibleIdx = -1;
+    let currentActiveIdx = -1;
     let jinggleTl: any = null;
     let previewClone: HTMLElement | null = null;
 
-    function startJinggle(visibleIdx: number) {
-      if (jinggleTl) stopJinggle();
+    function startJinggle(activeIdx: number) {
+      stopJinggle();
 
-      const wrapper = sections[visibleIdx].querySelector(
+      if (activeIdx >= N - 1) return;
+
+      const wrapper = sections[activeIdx].querySelector(
         ".w-full.h-full.relative",
       ) as HTMLElement;
       const contentDiv = wrapper?.querySelector(
@@ -202,21 +280,11 @@ const totalSections = 3;
             repeat: -1,
           },
         );
-
-        currentImg.addEventListener("mouseenter", () => {
-          if (jinggleTl) jinggleTl.pause();
-        });
-        currentImg.addEventListener("mouseleave", () => {
-          if (jinggleTl) jinggleTl.resume();
-        });
       }
 
-      const nextImg =
-        visibleIdx + 1 < N
-          ? (sections[visibleIdx + 1]?.querySelector(
-              ".plantilla-center-image",
-            ) as HTMLElement | null)
-          : null;
+      const nextImg = sections[activeIdx + 1]?.querySelector(
+        ".plantilla-center-image",
+      ) as HTMLElement | null;
 
       if (!nextImg) return;
 
@@ -250,40 +318,47 @@ const totalSections = 3;
     }
 
     function update() {
-      const H = container!.clientHeight;
+      const H = container!.clientHeight || 1;
       const scrollTop = container!.scrollTop;
 
-      let newVisibleIdx = -1;
+      const t = Math.min(Math.max(scrollTop / H, 0), N - 1);
+      const floorIdx = Math.floor(t);
+      const frac = t - floorIdx;
+      const eased = frac * frac * (3 - 2 * frac);
+      const activeIdx = Math.round(t);
 
       sections.forEach((section, i) => {
-        const entryStart = (i - 1) * H;
-        const entryEnd = i * H;
-        const exitEnd = (i + 1) * H;
+        let opacity: number;
 
-        let opacity;
-
-        if (scrollTop >= exitEnd) {
+        if (i < floorIdx) {
           opacity = 0;
-        } else if (scrollTop >= entryEnd) {
-          opacity = i === N - 1 ? 1 : 1 - (scrollTop - entryEnd) / H;
-        } else if (scrollTop > entryStart) {
-          opacity = i === 0 ? 1 : (scrollTop - entryStart) / H;
+        } else if (i === floorIdx) {
+          opacity = 1 - eased;
+        } else if (i === floorIdx + 1) {
+          opacity = 1;
         } else {
-          opacity = i === 0 ? 1 : 0;
+          opacity = 0;
         }
 
-        section.style.opacity = String(Math.max(0, Math.min(1, opacity)));
-        section.style.pointerEvents = opacity >= 0.05 ? "auto" : "none";
-
-        if (opacity >= 1) newVisibleIdx = i;
+        section.style.opacity = String(opacity);
+        section.style.zIndex = String(N - i);
+        section.style.pointerEvents = i === activeIdx ? "auto" : "none";
       });
 
-      if (newVisibleIdx !== currentVisibleIdx) {
-        stopJinggle();
-        currentVisibleIdx = newVisibleIdx;
-        if (currentVisibleIdx >= 0) startJinggle(currentVisibleIdx);
+      if (activeIdx !== currentActiveIdx) {
+        currentActiveIdx = activeIdx;
+        startJinggle(activeIdx);
       }
     }
+
+    sections.forEach((section) => {
+      const img = section.querySelector(
+        ".plantilla-center-image",
+      ) as HTMLElement | null;
+      if (!img) return;
+      img.addEventListener("mouseenter", () => jinggleTl?.pause());
+      img.addEventListener("mouseleave", () => jinggleTl?.resume());
+    });
 
     container.addEventListener("scroll", update, { passive: true });
     update();
