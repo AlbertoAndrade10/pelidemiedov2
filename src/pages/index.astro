@@ -20,26 +20,29 @@ import { Icon } from "astro-icon/components";
       src="/videos/NoviaZombie.mp4"
       class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 pointer-events-none"
       muted
-      loop></video>
+      loop
+    ></video>
 
-    <button
+    <!-- <button
       id="muteBtn"
       class="absolute bottom-4 right-4 z-10 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
     >
-      <span id="muteIconOn"><Icon name="lucide:volume-2" class="size-5" /></span
-      >
-      <span id="muteIconOff" class="hidden"
-        ><Icon name="lucide:volume-x" class="size-5" /></span
-      >
-    </button>
+      <span id="muteIconOn">
+        <Icon name="lucide:volume-2" class="size-5" />
+      </span>
+      <span id="muteIconOff" class="hidden">
+        <Icon name="lucide:volume-x" class="size-5" />
+      </span>
+    </button> -->
   </div>
   <div class="absolute inset-0 flex items-center justify-center">
     <div class="relative h-full w-fit max-w-full">
-      <video
+      <img
         id="bgVideo"
-        src="/videos/NoviaZombie.mp4"
+        src="/videos/Videoweb.25fps.gif"
         class="h-full w-auto max-w-full object-contain cursor-pointer"
-        loop></video>
+      />
+      <img />
     </div>
   </div>
 </MainLayout>
