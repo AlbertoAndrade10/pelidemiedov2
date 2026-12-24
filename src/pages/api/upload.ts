@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
+import { getSecret } from 'astro:env/server';
 import { createClient } from '@supabase/supabase-js';
 import { AUTH_COOKIE_NAME } from '../../modules/auth/constants';
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
 const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-const SUPABASE_SERVICE_KEY = import.meta.env.SUPABASE_SECRET_KEY;
 const BUCKET = 'post-images';
 
 function json(body: unknown, status = 200) {
@@ -24,6 +24,9 @@ export const POST: APIRoute = async (context) => {
   const { data: userData } = await auth.auth.getUser(token);
   if (!userData.user) return json({ error: 'No autorizado' }, 401);
 
+  const serviceKey = getSecret('SUPABASE_SECRET_KEY');
+  if (!serviceKey) return json({ error: 'Falta configurar SUPABASE_SECRET_KEY' }, 500);
+
   try {
     const formData = await context.request.formData();
     const file = formData.get('file') as File;
@@ -32,7 +35,7 @@ export const POST: APIRoute = async (context) => {
     const ext = file.name.split('.').pop() ?? 'png';
     const path = `${crypto.randomUUID()}.${ext}`;
 
-    const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY);
+    const admin = createClient(SUPABASE_URL, serviceKey);
     const { error } = await admin.storage.from(BUCKET).upload(path, file);
     if (error) return json({ error: error.message }, 500);
 
