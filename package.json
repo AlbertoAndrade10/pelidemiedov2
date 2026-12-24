@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
     "@iconify-json/lucide": "^1.2.115",
     "@iconify-json/simple-icons": "^1.2.86",
     "@supabase/server": "^1.1.0",
@@ -20,6 +21,7 @@
     "@toast-ui/editor": "^3.2.2",
     "astro": "^7.5.3",
     "astro-icon": "^1.1.5",
+    "cf": "^1.4.0",
     "gsap": "^3.15.0",
     "marked": "^18.0.5",
     "tailwindcss": "^4.3.1"
