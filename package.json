@@ -12,7 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/vercel": "^10.0.8",
+    "@astrojs/netlify": "^7.0.13",
     "@iconify-json/lucide": "^1.2.115",
     "@iconify-json/simple-icons": "^1.2.86",
     "@supabase/server": "^1.1.0",
