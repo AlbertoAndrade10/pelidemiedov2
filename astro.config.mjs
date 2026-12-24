@@ -12,7 +12,7 @@ export default defineConfig({
       plugins: [tailwindcss()],
       server: {
         watch: {
-          ignored: ["**/.vercel/**", "**/dist/**"],
+          ignored: ["**/.netlify/**", "**/dist/**"],
         },
       },
   },
